@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="b4d43656-c1b8-4204-9cf4-74b615e2a060" >
+		<http:listener-connection host="0.0.0.0" port="8081" />
+	</http:listener-config>
+	<http:request-config name="HTTP_Request_configuration" doc:name="HTTP Request configuration" doc:id="a6efdb1e-1185-4778-9ddb-d1ec006343fa" >
+		<http:request-connection host="training4-american-ws.cloudhub.io" port="80" />
+	</http:request-config>
+	<flow name="maven-project-1Flow" doc:id="84432df3-cb4d-48a5-919e-5bb8ee8f8622" >
+		<http:listener doc:name="Listener" doc:id="99e0b7b8-af06-4a8d-b293-5685b0e2ee53" config-ref="HTTP_Listener_config" path="/maven"/>
+		<logger level="INFO" doc:name="Logger" doc:id="3f318a9b-6149-4474-974d-01babb4e3fc9" message="flow started"/>
+		<http:request method="GET" doc:name="Request" doc:id="d4f31463-5ea3-49b5-8a0d-170d92563000" config-ref="HTTP_Request_configuration" path="/api/flights"/>
+		<logger level="INFO" doc:name="Logger" doc:id="bbc33a19-430c-4a7d-bd94-31dd0715338b" message="flow end"/>
+	</flow>
+</mule>
